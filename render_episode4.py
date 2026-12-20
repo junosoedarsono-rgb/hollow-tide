@@ -1,4 +1,4 @@
-    q#!/usr/bin/env python3
+#!/usr/bin/env python3
 """
 HOLLOW TIDE - Season 1, Episode 4 - "The Eleventh Time"
 (Episode 3 vote result: B "Take the pen" won with 67%.)
