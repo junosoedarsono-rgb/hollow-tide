@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+    q#!/usr/bin/env python3
 """
 HOLLOW TIDE - Season 1, Episode 4 - "The Eleventh Time"
 (Episode 3 vote result: B "Take the pen" won with 67%.)
@@ -83,6 +83,11 @@ def person4(c, x, y, h, coat, hair=None, skin=(118, 86, 70), rim=None, rimside=1
     d.ellipse((x + h * .005, y - h * .022, x + h * .095, y + h * .012), fill=(5, 8, 10))
     d.polygon([(x - h * .13 + sway, sh), (x + h * .13 + sway, sh), (x + h * .19 + hs, y - h * .22),
                (x - h * .19 + hs * .6, y - h * .22)], fill=coat)
+    if rim:
+        soft = mix_col(coat, rim, .38)
+        e0 = (x + rimside * h * .13 + sway, sh)
+        e1 = (x + rimside * h * .19 + (hs if rimside > 0 else hs * .6), y - h * .22)
+        d.line((e0, e1), fill=soft, width=max(1, int(h * .005)))
     aw = max(2, int(h * .045))
     d.line((x - h * .13 + sway, sh + h * .02, x - h * .17 + sway * 2, sh + h * .34 + br * h * .004), fill=coat, width=aw)
     hx2 = hy2 = None
@@ -126,8 +131,7 @@ def person4(c, x, y, h, coat, hair=None, skin=(118, 86, 70), rim=None, rimside=1
         else:
             d.line((hx - hr * .2, my, hx + hr * .2, my), fill=(60, 30, 28), width=lw)
     if rim:
-        w = max(1, int(h * .012))
-        d.line((x + rimside * h * .13, sh, x + rimside * h * .16, sh + h * .30), fill=rim, width=w)
+        w = max(1, int(h * .008))
         if rimside > 0:
             d.arc((hx - hr, hy - hr * 1.15, hx + hr, hy + hr * 1.15), -70, 70, fill=rim, width=w)
         else:
